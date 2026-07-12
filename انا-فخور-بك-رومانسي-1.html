@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنا فخور بك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6f2;
+    --blush:#f8e4e4;
+    --rose:#c9758a;
+    --rose-deep:#9c4a63;
+    --burgundy:#5c2338;
+    --gold:#c9a15a;
+    --ink:#4a2c38;
+    --ink-soft:#8a6674;
+    --card-line:rgba(201,117,138,0.22);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Cairo', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at 20% -10%, #fbe9ea 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 10%, #f6e6ee 0%, transparent 50%),
+      linear-gradient(180deg, var(--cream) 0%, #fffaf8 60%, #ffffff 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.85;
+  }
+
+  h1,h2,h3,.display{ font-family:'Aref Ruqaa', serif; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- ambient floating hearts ---------- */
+  .ambient{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .float-heart{
+    position:absolute;
+    bottom:-40px;
+    font-size:1.1rem;
+    opacity:0.35;
+    animation:floatUp linear infinite;
+    color:var(--rose);
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.4; }
+    90%{ opacity:0.25; }
+    100%{ transform:translateY(-115vh) translateX(20px) rotate(25deg); opacity:0; }
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(253,246,242,0.6);
+    border-bottom:1px solid var(--card-line);
+  }
+  .logo{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:1.4rem;
+    color:var(--rose-deep);
+    display:flex; align-items:center; gap:8px;
+    position:relative; z-index:1;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:7vh 6vw 8vh;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .hero-eyebrow{
+    color:var(--rose-deep); font-weight:700; font-size:0.95rem;
+    margin-bottom:0.6rem; opacity:0;
+    animation:fadeUp 900ms ease forwards; animation-delay:100ms;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.3rem);
+    font-weight:700; color:var(--burgundy);
+    max-width:16ch; margin-bottom:1rem;
+    opacity:0; animation:fadeUp 900ms ease forwards; animation-delay:250ms;
+  }
+  .hero p.lead{
+    font-size:1.15rem; color:var(--ink-soft); max-width:44ch;
+    opacity:0; animation:fadeUp 900ms ease forwards; animation-delay:420ms;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- Signature: blooming rose stage ---------- */
+  .rose-stage{
+    position:relative;
+    width:min(420px, 84vw);
+    height:280px;
+    margin-top:2.4rem;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .stem{
+    position:absolute;
+    bottom:0; left:50%;
+    width:4px; height:120px;
+    background:linear-gradient(180deg, #8fae76, #6f9459);
+    transform:translateX(-50%);
+    border-radius:4px;
+  }
+  .leaf{
+    position:absolute;
+    width:26px; height:16px;
+    background:linear-gradient(135deg, #9ec481, #7ba95f);
+    border-radius:0 100% 0 100%;
+  }
+  .leaf.l{ bottom:38px; left:calc(50% - 24px); transform:rotate(-15deg); }
+  .leaf.r{ bottom:56px; left:calc(50% + 2px); transform:rotate(15deg) scaleX(-1); }
+
+  .rose-flower{
+    position:absolute;
+    bottom:112px; left:50%;
+    transform:translateX(-50%);
+    width:140px; height:140px;
+  }
+  .petal{
+    position:absolute;
+    top:50%; left:50%;
+    width:56px; height:76px;
+    margin:-38px 0 0 -28px;
+    background:radial-gradient(circle at 35% 30%, #f4b6c4, var(--rose) 65%, var(--rose-deep) 100%);
+    border-radius:60% 60% 60% 60% / 70% 70% 40% 40%;
+    transform-origin:50% 100%;
+    transition:transform 700ms cubic-bezier(.34,1.2,.4,1), opacity 700ms ease;
+    opacity:0.18;
+    box-shadow:0 4px 10px -4px rgba(92,35,56,0.25);
+  }
+  .rose-core{
+    position:absolute; top:50%; left:50%;
+    width:30px; height:30px;
+    margin:-15px 0 0 -15px;
+    background:radial-gradient(circle at 40% 30%, #fbd7de, var(--rose-deep));
+    border-radius:50%;
+    z-index:5;
+    box-shadow:0 0 12px rgba(156,74,99,0.4);
+  }
+
+  .sparkle{
+    position:absolute;
+    font-size:1rem;
+    opacity:0;
+    transition:opacity 600ms ease, transform 600ms ease;
+    transform:scale(0.5);
+  }
+
+  /* ---------- Section shells ---------- */
+  section{
+    padding:5vh 6vw; max-width:760px; margin:0 auto;
+    position:relative; z-index:1;
+  }
+  .section-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:700; color:var(--rose-deep);
+    font-size:0.95rem; margin-bottom:0.8rem;
+  }
+
+  .mission-card{
+    background:#fffdfc;
+    border:1px solid var(--card-line);
+    border-radius:20px;
+    padding:2.4rem;
+    box-shadow:0 16px 40px -24px rgba(201,117,138,0.35);
+    text-align:center;
+    font-size:1.15rem;
+    color:var(--ink-soft);
+  }
+
+  .message-card{
+    position:relative;
+    background:linear-gradient(160deg, #fffdfc 0%, #fdf0f0 100%);
+    border:1px solid var(--card-line);
+    border-radius:22px;
+    padding:2.6rem 2.2rem;
+    text-align:center;
+    box-shadow:0 20px 50px -28px rgba(201,117,138,0.4);
+  }
+  .message-card .big-line{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700; font-size:2rem;
+    color:var(--rose-deep); margin-bottom:1.1rem;
+  }
+  .message-card p{ color:var(--ink-soft); font-size:1.05rem; margin:0.4rem 0; }
+  .heart{ display:inline-block; animation:pulseHeart 2.2s ease-in-out infinite; }
+  @keyframes pulseHeart{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+  }
+
+  /* ---------- Checklist ---------- */
+  .checklist-wrap{
+    background:#fffdfc;
+    border:1px solid var(--card-line);
+    border-radius:22px;
+    padding:2rem;
+    box-shadow:0 16px 40px -26px rgba(201,117,138,0.35);
+  }
+  .checklist-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:1.4rem; flex-wrap:wrap; gap:10px;
+  }
+  .checklist-head h3{ font-size:1.25rem; color:var(--burgundy); font-family:'Aref Ruqaa', serif; }
+  .progress-pill{
+    background:var(--blush); color:var(--rose-deep); font-weight:700;
+    font-size:0.9rem; padding:6px 14px; border-radius:999px;
+    border:1px solid var(--card-line);
+  }
+
+  .task{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 8px; border-bottom:1px solid #f7ecec;
+    cursor:pointer; user-select:none; transition:background 200ms ease;
+  }
+  .task:last-child{ border-bottom:none; }
+  .task:hover{ background:#fdf7f7; }
+
+  .box{
+    width:26px; height:26px; border-radius:8px;
+    border:2px solid var(--rose);
+    flex:0 0 26px;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 220ms cubic-bezier(.34,1.56,.64,1);
+    background:#fff;
+  }
+  .box svg{ width:15px; height:15px; opacity:0; transform:scale(0.5); transition:all 220ms cubic-bezier(.34,1.56,.64,1); }
+  .task.done .box{
+    background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+    border-color:var(--rose-deep); transform:scale(1.08);
+  }
+  .task.done .box svg{ opacity:1; transform:scale(1); }
+  .task-label{ font-size:1.02rem; color:var(--ink); }
+  .task.done .task-label{ color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--rose); }
+
+  .encourage-line{
+    margin-top:1.2rem; text-align:center; font-weight:700;
+    color:var(--rose-deep); min-height:1.6rem; transition:opacity 300ms ease;
+    font-family:'Aref Ruqaa', serif; font-size:1.1rem;
+  }
+
+  /* ---------- Quote ---------- */
+  .quote-block{ text-align:center; padding:3rem 1rem; }
+  .quote-block blockquote{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.3rem, 3vw, 1.7rem);
+    font-weight:700; color:var(--burgundy);
+    max-width:26ch; margin:0 auto; position:relative;
+  }
+  .quote-mark{
+    font-size:2.6rem; color:var(--rose); opacity:0.4;
+    display:block; line-height:0.6; margin-bottom:0.6rem;
+  }
+
+  /* ---------- Final ---------- */
+  .final-card{
+    background:linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    border-radius:24px; padding:3rem 2rem; text-align:center; color:#fff;
+    box-shadow:0 24px 60px -24px rgba(156,74,99,0.55);
+  }
+  .final-card h2{ font-size:1.9rem; margin-bottom:0.9rem; }
+  .final-card p{ opacity:0.95; max-width:42ch; margin:0 auto 0.4rem; }
+  .cta-btn{
+    margin-top:1.6rem; display:inline-block;
+    background:#fff; color:var(--rose-deep); font-weight:700;
+    font-family:'Aref Ruqaa', serif;
+    border:none; padding:14px 34px; border-radius:999px; font-size:1.05rem;
+    cursor:pointer; transition:transform 180ms ease, box-shadow 180ms ease;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,0.35);
+  }
+  .cta-btn:active{ transform:scale(0.94); }
+  .cta-btn:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(0,0,0,0.4); }
+
+  footer{
+    text-align:center; padding:3rem 6vw 4rem; color:var(--ink-soft);
+    font-size:0.9rem; position:relative; z-index:1;
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 700ms ease, transform 700ms ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  :focus-visible{ outline:3px solid var(--rose-deep); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<nav>
+  <div class="logo">🌹 أنا فخور بك</div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">الصفحة الرئيسية</div>
+  <h1>أنت تستحق التقدير... كل يوم</h1>
+  <p class="lead">مهما كانت إنجازاتك اليوم، كبيرة أو صغيرة، فهي خطوة تقربك من أحلامك، ومن قلب يفخر بك دائمًا.</p>
+
+  <div class="rose-stage" aria-hidden="true">
+    <div class="stem"></div>
+    <div class="leaf l"></div>
+    <div class="leaf r"></div>
+    <div class="rose-flower" id="roseFlower">
+      <div class="rose-core"></div>
+    </div>
+    <div id="sparkles"></div>
+  </div>
+</header>
+
+<section class="reveal">
+  <div class="section-tag">🌟 رسالتنا</div>
+  <div class="mission-card">
+    نؤمن أن الحب الحقيقي يُقاس بكل محاولة، وكل تقدم، وكل لحظة لم تستسلم فيها من أجل نفسك ومن يحبك.
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="section-tag">💖 رسالة اليوم</div>
+  <div class="message-card">
+    <div class="big-line">أنا فخور بك <span class="heart">💗</span></div>
+    <p>لأنك استيقظت اليوم وواصلت حياتك رغم كل شيء.</p>
+    <p>لأنك تحاول، تتعلم، وتنهض بعد كل عثرة بقلبٍ لا يعرف الاستسلام.</p>
+    <p>أنت أجمل مما تظن، وحبّي لك يكبر مع كل خطوة تخطوها.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="section-tag">🌹 إنجازات اليوم</div>
+  <div class="checklist-wrap">
+    <div class="checklist-head">
+      <h3>ضع علامة أمام ما أنجزته</h3>
+      <div class="progress-pill" id="progressPill">0 / 6</div>
+    </div>
+
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">استيقظت مبكرًا</div>
+    </div>
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">أنهيت واجباتك أو عملك</div>
+    </div>
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">تعلمت شيئًا جديدًا</div>
+    </div>
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">مارست الرياضة</div>
+    </div>
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">ساعدت شخصًا</div>
+    </div>
+    <div class="task" data-task role="checkbox" aria-checked="false" tabindex="0">
+      <div class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="task-label">ابتسمت رغم الصعوبات</div>
+    </div>
+
+    <div class="encourage-line" id="encourageLine"></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="section-tag">🌈 اقتباس محفز</div>
+  <div class="quote-block">
+    <span class="quote-mark">”</span>
+    <blockquote>كل خطوة صغيرة اليوم هي نجاح كبير في المستقبل، وحبٌ يكبر معك.</blockquote>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="final-card">
+    <h2>💌 رسالة أخيرة</h2>
+    <p>إذا لم يخبرك أحد اليوم... أنا فخور بك.</p>
+    <p>استمر، فكل يوم تبنيه اليوم سيكون سببًا لفخري وحبي غدًا.</p>
+    <button class="cta-btn" id="againBtn">أخبرني مرة أخرى 🌹</button>
+  </div>
+</section>
+
+<footer>
+  🌹 أنا فخور بك — مساحة صغيرة للاحتفاء بك، ومن يحبك، كل يوم.
+</footer>
+
+<script>
+  // ambient floating hearts
+  const ambient = document.getElementById('ambient');
+  const heartSymbols = ['💗','🌸','💕'];
+  for(let i=0;i<10;i++){
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+    h.style.left = Math.random()*100 + '%';
+    h.style.fontSize = (0.9 + Math.random()*1.1) + 'rem';
+    h.style.animationDuration = (14 + Math.random()*12) + 's';
+    h.style.animationDelay = (Math.random()*14) + 's';
+    ambient.appendChild(h);
+  }
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // ----- signature: blooming rose -----
+  const roseFlower = document.getElementById('roseFlower');
+  const sparkleContainer = document.getElementById('sparkles');
+  const PETAL_COUNT = 8;
+  const petals = [];
+  for(let i=0;i<PETAL_COUNT;i++){
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    const angle = (i/PETAL_COUNT) * 360;
+    petal.dataset.angle = angle;
+    petal.style.transform = `rotate(${angle}deg) scale(0.3)`;
+    roseFlower.appendChild(petal);
+    petals.push(petal);
+  }
+
+  const sparklePositions = [
+    {top:'6%', left:'12%'}, {top:'10%', left:'80%'},
+    {top:'70%', left:'6%'}, {top:'75%', left:'86%'},
+    {top:'0%', left:'46%'}
+  ];
+  sparklePositions.forEach(pos=>{
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = '✨';
+    s.style.top = pos.top;
+    s.style.left = pos.left;
+    sparkleContainer.appendChild(s);
+  });
+  const sparkles = sparkleContainer.querySelectorAll('.sparkle');
+
+  const progressPill = document.getElementById('progressPill');
+  const encourageLine = document.getElementById('encourageLine');
+  const tasks = document.querySelectorAll('[data-task]');
+  const TOTAL = tasks.length;
+
+  const lines = [
+    "بداية جميلة تستحق الاحتفاء 🌸",
+    "الوردة بدأت تتفتح مثل قلبك 💗",
+    "استمر، الجمال يزداد معك 🌹",
+    "فخر حقيقي بما تنجزه، يا غالي 🌟",
+    "الوردة تقترب من اكتمالها، وأنت أيضًا ✨",
+    "أحسنت! وردة كاملة، وقلبٌ يفخر بك تمامًا 💐"
+  ];
+
+  function updateRose(){
+    const doneCount = document.querySelectorAll('.task.done').length;
+    const ratio = doneCount / TOTAL;
+
+    const scale = 0.3 + ratio * 0.85;
+    const spread = ratio * 18;
+    petals.forEach(petal=>{
+      const angle = parseFloat(petal.dataset.angle);
+      petal.style.transform = `rotate(${angle}deg) translateY(-${spread}px) scale(${scale})`;
+      petal.style.opacity = 0.18 + ratio * 0.82;
+    });
+
+    sparkles.forEach((s, i)=>{
+      if(ratio >= (i+1)/sparkles.length * 0.7 || doneCount === TOTAL){
+        s.style.opacity = 0.7 + Math.random()*0.3;
+        s.style.transform = 'scale(1)';
+      } else {
+        s.style.opacity = '0';
+        s.style.transform = 'scale(0.5)';
+      }
+    });
+
+    progressPill.textContent = `${doneCount} / ${TOTAL}`;
+    encourageLine.textContent = doneCount === 0 ? '' : (lines[doneCount-1] || lines[lines.length-1]);
+  }
+
+  tasks.forEach(task=>{
+    function toggle(){
+      task.classList.toggle('done');
+      task.setAttribute('aria-checked', task.classList.contains('done') ? 'true' : 'false');
+      updateRose();
+    }
+    task.addEventListener('click', toggle);
+    task.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  updateRose();
+
+  const again = document.getElementById('againBtn');
+  const affirmations = [
+    "أنا فخور بك، وقلبي معك في كل خطوة.",
+    "مهما حدث اليوم، أنت لم تستسلم — وهذا يكفيني لأفخر بك.",
+    "أنت تستحق الفخر والحب، ببساطة لأنك أنت.",
+    "استمر، القادم أجمل، وأنا فخور بك الآن كما دائمًا."
+  ];
+  let idx = 0;
+  again.addEventListener('click', ()=>{
+    idx = (idx+1) % affirmations.length;
+    again.textContent = affirmations[idx];
+    again.style.transform = 'scale(0.94)';
+    setTimeout(()=>{ again.style.transform=''; }, 180);
+  });
+</script>
+
+</body>
+</html>
